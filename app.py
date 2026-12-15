@@ -65,7 +65,8 @@ st.title("🏦 Explainable loan decisions")
 st.caption("A points-based scorecard decides; every rejection gets specific, actionable reasons and a letter "
            "in the spirit of RBI's Fair Practices Code. A LightGBM challenger shows what that transparency costs.")
 
-tab1, tab2, tab3, tab4 = st.tabs(["Decide an application", "Champion vs challenger", "Fairness audit", "The scorecard"])
+tab1, tab2, tab3, tab4, tab5 = st.tabs(["Decide an application", "Champion vs challenger", "Fairness audit", "The scorecard",
+                                         "Model validation"])
 
 with tab1:
     left, right = st.columns([1, 2])
@@ -195,3 +196,63 @@ with tab4:
         st.dataframe(pd.Series(sc.points[f], name="points").rename_axis("band").to_frame().T, width="stretch")
     dropped = [FEATURES[f][0] for f in FEATURES if f not in sc.features]
     st.caption("Not used (IV below 0.02 or wrong-direction effect): " + ", ".join(dropped))
+
+with tab5:
+    vpath = ROOT / "artifacts" / "validation.json"
+    if not vpath.exists():
+        st.info("Run `python src/validate.py` to build the validation pack.")
+        st.stop()
+    v = json.loads(vpath.read_text())
+    fc = v["feature_checks"]
+    st.write("The checks a bank's model-validation team runs before a scorecard goes live.")
+
+    st.subheader("1. Rank ordering and calibration (test set, deciles)")
+    dec = pd.DataFrame(v["deciles"]).set_index("decile")
+    fig = go.Figure()
+    fig.add_bar(x=dec.index, y=dec["bad_rate"] * 100, name="Actual default rate", marker_color="#0f766e")
+    fig.add_scatter(x=dec.index, y=dec["predicted_pd"] * 100, name="Predicted", mode="lines+markers",
+                    line=dict(color="#b45309"))
+    fig.update_layout(height=320, margin=dict(t=10, b=10), xaxis_title="Score decile (1 = riskiest)",
+                      yaxis_title="Default rate (%)", legend=dict(orientation="h", y=1.1))
+    st.plotly_chart(fig, width="stretch")
+    c = v["calibration"]
+    a, b, d = st.columns(3)
+    a.metric("Defaults caught in riskiest 30%", f"{v['top3_deciles_capture']:.0%}")
+    b.metric("Monotonic rank ordering", "Yes" if v["rank_ordering_monotonic"] else "No")
+    d.metric("Worst decile calibration gap", f"{c['max_abs_decile_gap_pts']:.2f} pts")
+    st.dataframe(dec[["min_score", "max_score", "applicants", "bads", "bad_rate", "predicted_pd", "cum_bads_captured", "ks"]]
+                 .style.format({"applicants": "{:,.0f}", "bads": "{:,.0f}", "bad_rate": "{:.2%}", "predicted_pd": "{:.2%}",
+                                "cum_bads_captured": "{:.1%}", "ks": "{:.3f}", "min_score": "{:.0f}", "max_score": "{:.0f}"}),
+                 width="stretch")
+
+    st.subheader("2. Feature checks")
+    st.write(" → ".join(f"{x['step']}: **{x['n']}**" for x in fc["funnel"]))
+    coef = pd.DataFrame(fc["coefficients"]).T
+    coef["VIF"] = pd.Series(fc["vif_selected"])
+    coef.index = [FEATURES[f][0] for f in coef.index]
+    st.dataframe(coef, width="stretch")
+    st.caption(f"VIF (variance inflation factor) near 1 = features don't duplicate each other (rule of thumb: keep < 5). "
+               f"Highest correlation between two selected WoE features: {fc['max_abs_corr_selected']}. "
+               f"{fc['bads_per_feature']:,} defaults per feature (> 20 is comfortable). All p-values < 0.01.")
+
+    st.subheader("3. Stability (PSI)")
+    stb = v["stability"]
+    st.write(f"Score PSI, development vs test: **{stb['score_psi_train_vs_test']}** (stable; < 0.10 is the usual threshold). "
+             f"Illustration of a shifted population, applicants under 30 vs development: "
+             f"**{stb['illustration_score_psi_train_vs_under_30s']}** (> 0.25 = significant shift; would trigger a review).")
+    st.dataframe(pd.DataFrame({"dev vs test": stb["csi_train_vs_test"],
+                               "dev vs under-30s (illustration)": stb["illustration_csi_train_vs_under_30s"]})
+                 .rename(index=lambda f: FEATURES[f][0]), width="stretch")
+
+    st.subheader("4. Reject inference experiment")
+    ri = v["reject_inference"]
+    st.write(f"Simulated an older policy that declined **{ri['setup']['old_policy_declined']:.0%}** of applicants and hid "
+             f"their outcomes (true default rate of those declined: {ri['setup']['bad_rate_rejects_true']:.1%} vs "
+             f"{ri['setup']['bad_rate_accepts']:.1%} for approved). Models are judged on everyone who applied.")
+    rt = pd.DataFrame(ri["models"]).T[["gini_through_the_door", "predicted_bad_rate_old_rejects",
+                                       "actual_bad_rate_old_rejects", "predicted_bad_rate_all", "actual_bad_rate_all"]]
+    st.dataframe(rt.style.format("{:.4f}"), width="stretch")
+    st.caption("Training on approved loans only underestimates the risk of the people the old policy declined. "
+               "Fuzzy augmentation using the biased model's own predictions adds no new information, so it changes nothing. "
+               "An explicit 1.5x uplift fixes most of the calibration gap, but ranking (Gini) only recovers with real "
+               "outcomes for declined applicants (e.g. bureau data on loans they took elsewhere).")

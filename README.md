@@ -42,6 +42,34 @@ Home Credit data ─▶ features ─▶ monotonic binning ─▶ Weight of Evide
 4. **Challenger**: LightGBM with early stopping on a validation split. Its explanations come from SHAP; the app shows SHAP next to the scorecard reasons for comparison.
 5. **Letter** (`src/letter.py`): Gemini (temperature 0, schema-enforced JSON) writes the letter **only from the supplied reasons**. Code then checks that every reason is mentioned, no prohibited term appears (gender, religion, caste, marital status, age…), no internal jargon leaks (model, points, SHAP…) and the grievance/RBI Ombudsman paragraph is present. Any failure → fixed template.
 
+## Model validation pack (`src/validate.py`)
+
+The checks a bank's model-validation team runs before a scorecard goes live, shown in the app's **Model validation** tab.
+
+| Check | Result |
+|---|---|
+| Rank ordering | default rate falls in every decile: **24.2%** in the riskiest tenth → **1.5%** in the safest (16× spread) |
+| Gains | the riskiest 30% of applicants contain **62%** of all defaults; peak KS 0.345 |
+| Calibration | predicted vs actual default rate within **0.57 points** in every decile; overall 8.06% vs 8.07% |
+| Multicollinearity | VIF **1.01–1.33** for all 7 features; highest correlation between two features 0.45 |
+| Significance | every coefficient p < 0.01; **2,127 defaults per feature** |
+| Stability (PSI) | score PSI development vs test **0.0001** (stable). For illustration, applicants under 30 vs development: **0.62**, the kind of shift that would trigger a model review |
+
+### Reject inference experiment
+
+The data only contains loans that were granted, a bias every lender's data has. To measure it, I simulated an older policy that declined 30% of applicants (on a noisy bureau-score rule), hid their outcomes, and compared models on **everyone who applied**:
+
+| Model | Gini (all applicants) | Predicted default, old rejects | Actual |
+|---|---|---|---|
+| Trained on approved loans only | 0.445 | 10.4% | 15.4% |
+| + fuzzy augmentation | 0.445 | 10.5% | 15.4% |
+| + fuzzy augmentation with 1.5× uplift | 0.448 | 14.1% | 15.4% |
+| Oracle: trained on everyone (impossible in practice) | **0.474** | 14.9% | 15.4% |
+
+- Training only on approved loans costs **0.028 Gini** and **underestimates the risk of declined applicants by a third**.
+- Plain fuzzy augmentation changes nothing: it re-uses the biased model's own predictions, so it adds no information.
+- An explicit expert uplift (declined applicants assumed 1.5× riskier than approved ones with the same score) fixes most of the **calibration** gap, but **ranking** only recovers with real outcomes for declined applicants, e.g. bureau data on loans they took elsewhere.
+
 ## Fairness audit — the interesting finding
 
 | Age band | Approval rate | Actual default rate |
@@ -64,6 +92,7 @@ kaggle competitions download -c home-credit-default-risk -f bureau.csv -p data/r
 cd data/raw && unzip '*.zip' && cd ../..
 python src/prepare.py          # builds data/model_table.parquet
 python src/models.py           # trains both models -> artifacts/
+python src/validate.py         # validation pack -> artifacts/validation.json
 python src/eval_letters.py     # optional: letter benchmark (needs GEMINI_API_KEY in .env)
 streamlit run app.py
 ```
@@ -73,5 +102,5 @@ The trained models are committed in `artifacts/`, so the app's **"Enter details"
 
 - Home Credit is a public international dataset, used here as a stand-in for an Indian lender's book; the RBI framing is about the letter and process, not the data's origin.
 - The split is random, not by time, because the data has no application dates. A real deployment would validate on a later period.
-- The model is trained on approved applicants only (the dataset's population), so it inherits that selection bias.
+- The model is trained on approved applicants only (the dataset's population), so it inherits that selection bias; the reject-inference experiment above measures how much this matters.
 - RBI's requirements should be checked against the current Master Direction before any real use; the grievance contact in the letter is a placeholder.

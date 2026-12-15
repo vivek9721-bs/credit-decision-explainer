@@ -1,0 +1,298 @@
+{
+ "feature_checks": {
+  "funnel": [
+   {
+    "step": "Candidate features",
+    "n": 16
+   },
+   {
+    "step": "Information Value >= 0.02",
+    "n": 7
+   },
+   {
+    "step": "Coefficient sign matches WoE (no collinearity flip)",
+    "n": 7
+   }
+  ],
+  "iv": {
+   "bureau_score": 0.5994,
+   "employment_years": 0.1104,
+   "bureau_debt_ratio": 0.1012,
+   "loan_to_value": 0.0617,
+   "income_type": 0.0547,
+   "phone_years": 0.0373,
+   "id_years": 0.0359,
+   "recent_enquiries": 0.0192,
+   "bureau_active": 0.0182,
+   "bureau_overdue_amt": 0.0138,
+   "bureau_max_dpd": 0.0138,
+   "owns_car": 0.0064,
+   "bureau_loans": 0.0053,
+   "emi_to_income": 0.0048,
+   "owns_property": 0.0004,
+   "credit_to_income": 0.0
+  },
+  "high_corr_pairs_over_0_5": [
+   {
+    "a": "bureau_overdue_amt",
+    "b": "bureau_max_dpd",
+    "abs_corr": 1.0
+   },
+   {
+    "a": "bureau_overdue_amt",
+    "b": "recent_enquiries",
+    "abs_corr": 0.855
+   },
+   {
+    "a": "bureau_max_dpd",
+    "b": "recent_enquiries",
+    "abs_corr": 0.855
+   },
+   {
+    "a": "emi_to_income",
+    "b": "credit_to_income",
+    "abs_corr": 0.642
+   }
+  ],
+  "max_abs_corr_selected": 0.452,
+  "vif_selected": {
+   "bureau_score": 1.114,
+   "employment_years": 1.334,
+   "bureau_debt_ratio": 1.053,
+   "loan_to_value": 1.007,
+   "income_type": 1.288,
+   "phone_years": 1.048,
+   "id_years": 1.094
+  },
+  "coefficients": {
+   "bureau_score": {
+    "coef": -0.8918,
+    "se": 0.0122,
+    "z": -73.2,
+    "p_value": 0.0
+   },
+   "employment_years": {
+    "coef": -0.4242,
+    "se": 0.0311,
+    "z": -13.6,
+    "p_value": 2.66e-42
+   },
+   "bureau_debt_ratio": {
+    "coef": -0.4893,
+    "se": 0.0282,
+    "z": -17.3,
+    "p_value": 2.52e-67
+   },
+   "loan_to_value": {
+    "coef": -0.7793,
+    "se": 0.035,
+    "z": -22.3,
+    "p_value": 4.62e-110
+   },
+   "income_type": {
+    "coef": -0.3553,
+    "se": 0.0442,
+    "z": -8.0,
+    "p_value": 9.07e-16
+   },
+   "phone_years": {
+    "coef": -0.1444,
+    "se": 0.0482,
+    "z": -3.0,
+    "p_value": 0.00277
+   },
+   "id_years": {
+    "coef": -0.1505,
+    "se": 0.0491,
+    "z": -3.1,
+    "p_value": 0.00217
+   }
+  },
+  "bads_per_feature": 2127
+ },
+ "deciles": [
+  {
+   "decile": 1,
+   "min_score": 506.0,
+   "max_score": 530.0,
+   "applicants": 6151.0,
+   "bads": 1487.0,
+   "predicted_pd": 0.2374,
+   "bad_rate": 0.2417,
+   "cum_bads_captured": 0.2995,
+   "ks": 0.217
+  },
+  {
+   "decile": 2,
+   "min_score": 530.0,
+   "max_score": 544.0,
+   "applicants": 6150.0,
+   "bads": 938.0,
+   "predicted_pd": 0.1488,
+   "bad_rate": 0.1525,
+   "cum_bads_captured": 0.4884,
+   "ks": 0.3137
+  },
+  {
+   "decile": 3,
+   "min_score": 544.0,
+   "max_score": 553.0,
+   "applicants": 6150.0,
+   "bads": 640.0,
+   "predicted_pd": 0.1059,
+   "bad_rate": 0.1041,
+   "cum_bads_captured": 0.6173,
+   "ks": 0.3452
+  },
+  {
+   "decile": 4,
+   "min_score": 553.0,
+   "max_score": 561.0,
+   "applicants": 6150.0,
+   "bads": 492.0,
+   "predicted_pd": 0.0807,
+   "bad_rate": 0.08,
+   "cum_bads_captured": 0.7164,
+   "ks": 0.3442
+  },
+  {
+   "decile": 5,
+   "min_score": 561.0,
+   "max_score": 568.0,
+   "applicants": 6151.0,
+   "bads": 395.0,
+   "predicted_pd": 0.0639,
+   "bad_rate": 0.0642,
+   "cum_bads_captured": 0.796,
+   "ks": 0.322
+  },
+  {
+   "decile": 6,
+   "min_score": 568.0,
+   "max_score": 574.0,
+   "applicants": 6150.0,
+   "bads": 350.0,
+   "predicted_pd": 0.0512,
+   "bad_rate": 0.0569,
+   "cum_bads_captured": 0.8665,
+   "ks": 0.2899
+  },
+  {
+   "decile": 7,
+   "min_score": 574.0,
+   "max_score": 581.0,
+   "applicants": 6150.0,
+   "bads": 243.0,
+   "predicted_pd": 0.0417,
+   "bad_rate": 0.0395,
+   "cum_bads_captured": 0.9154,
+   "ks": 0.2343
+  },
+  {
+   "decile": 8,
+   "min_score": 581.0,
+   "max_score": 588.0,
+   "applicants": 6150.0,
+   "bads": 178.0,
+   "predicted_pd": 0.0333,
+   "bad_rate": 0.0289,
+   "cum_bads_captured": 0.9513,
+   "ks": 0.1645
+  },
+  {
+   "decile": 9,
+   "min_score": 588.0,
+   "max_score": 597.0,
+   "applicants": 6150.0,
+   "bads": 148.0,
+   "predicted_pd": 0.0258,
+   "bad_rate": 0.0241,
+   "cum_bads_captured": 0.9811,
+   "ks": 0.0882
+  },
+  {
+   "decile": 10,
+   "min_score": 597.0,
+   "max_score": 616.0,
+   "applicants": 6151.0,
+   "bads": 94.0,
+   "predicted_pd": 0.0169,
+   "bad_rate": 0.0153,
+   "cum_bads_captured": 1.0,
+   "ks": 0.0
+  }
+ ],
+ "rank_ordering_monotonic": true,
+ "top3_deciles_capture": 0.6173,
+ "calibration": {
+  "brier": 0.0694,
+  "mean_predicted": 0.0806,
+  "actual": 0.0807,
+  "max_abs_decile_gap_pts": 0.57
+ },
+ "stability": {
+  "score_psi_train_vs_test": 0.0001,
+  "csi_train_vs_test": {
+   "bureau_score": 0.0001,
+   "employment_years": 0.0001,
+   "bureau_debt_ratio": 0.0002,
+   "loan_to_value": 0.0,
+   "income_type": 0.0,
+   "phone_years": 0.0,
+   "id_years": 0.0002
+  },
+  "illustration_score_psi_train_vs_under_30s": 0.6152,
+  "illustration_csi_train_vs_under_30s": {
+   "bureau_score": 0.37,
+   "employment_years": 1.6274,
+   "bureau_debt_ratio": 0.0885,
+   "loan_to_value": 0.0023,
+   "income_type": 0.8091,
+   "phone_years": 0.1346,
+   "id_years": 4.7295
+  }
+ },
+ "reject_inference": {
+  "setup": {
+   "old_policy_declined": 0.3,
+   "train_accepts": 129154,
+   "train_rejects_outcome_hidden": 55352,
+   "bad_rate_accepts": 0.0509,
+   "bad_rate_rejects_true": 0.1504
+  },
+  "models": {
+   "known_good_bad": {
+    "gini_through_the_door": 0.4454,
+    "gini_old_rejects_only": 0.2587,
+    "predicted_bad_rate_old_rejects": 0.1045,
+    "actual_bad_rate_old_rejects": 0.1539,
+    "predicted_bad_rate_all": 0.0669,
+    "actual_bad_rate_all": 0.0807
+   },
+   "fuzzy_augmentation": {
+    "gini_through_the_door": 0.445,
+    "gini_old_rejects_only": 0.2584,
+    "predicted_bad_rate_old_rejects": 0.1048,
+    "actual_bad_rate_old_rejects": 0.1539,
+    "predicted_bad_rate_all": 0.0668,
+    "actual_bad_rate_all": 0.0807
+   },
+   "fuzzy_with_1.5x_uplift": {
+    "gini_through_the_door": 0.4482,
+    "gini_old_rejects_only": 0.2627,
+    "predicted_bad_rate_old_rejects": 0.1413,
+    "actual_bad_rate_old_rejects": 0.1539,
+    "predicted_bad_rate_all": 0.0824,
+    "actual_bad_rate_all": 0.0807
+   },
+   "oracle_all_applicants": {
+    "gini_through_the_door": 0.4735,
+    "gini_old_rejects_only": 0.3345,
+    "predicted_bad_rate_old_rejects": 0.1492,
+    "actual_bad_rate_old_rejects": 0.1539,
+    "predicted_bad_rate_all": 0.0806,
+    "actual_bad_rate_all": 0.0807
+   }
+  }
+ }
+}
