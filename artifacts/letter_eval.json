@@ -1,0 +1,225 @@
+{
+ "summary": {
+  "n": 20,
+  "gemini_passed_all_checks": 17,
+  "fell_back_to_template": 3,
+  "failure_reasons": {
+   "internal jargon: points": 3
+  },
+  "reason_frequency": {
+   "Credit bureau score": 20,
+   "Utilisation of other loans": 12,
+   "Loan-to-value": 13,
+   "Income source": 4,
+   "Employment tenure": 11
+  }
+ },
+ "letters": [
+  {
+   "id": 125525,
+   "source": "template",
+   "problems": [
+    "internal jargon: points"
+   ],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Loan-to-value"
+   ]
+  },
+  {
+   "id": 293777,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Utilisation of other loans"
+   ]
+  },
+  {
+   "id": 394557,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Income source"
+   ]
+  },
+  {
+   "id": 439034,
+   "source": "template",
+   "problems": [
+    "internal jargon: points"
+   ],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 430447,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 115657,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Utilisation of other loans"
+   ]
+  },
+  {
+   "id": 306974,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Employment tenure",
+    "Income source"
+   ]
+  },
+  {
+   "id": 412736,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Loan-to-value"
+   ]
+  },
+  {
+   "id": 398548,
+   "source": "template",
+   "problems": [
+    "internal jargon: points"
+   ],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 305831,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 402007,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 144574,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Employment tenure",
+    "Income source"
+   ]
+  },
+  {
+   "id": 338491,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 395680,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Utilisation of other loans"
+   ]
+  },
+  {
+   "id": 281348,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Income source"
+   ]
+  },
+  {
+   "id": 359559,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Employment tenure",
+    "Utilisation of other loans"
+   ]
+  },
+  {
+   "id": 353422,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  },
+  {
+   "id": 282170,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Utilisation of other loans",
+    "Loan-to-value"
+   ]
+  },
+  {
+   "id": 232894,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Utilisation of other loans"
+   ]
+  },
+  {
+   "id": 208060,
+   "source": "gemini",
+   "problems": [],
+   "reasons": [
+    "Credit bureau score",
+    "Loan-to-value",
+    "Employment tenure"
+   ]
+  }
+ ]
+}

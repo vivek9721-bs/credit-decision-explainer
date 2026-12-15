@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+lightgbm
+shap
+streamlit
+plotly
+pyarrow
+python-dotenv
+google-genai
+pydantic
+kaggle

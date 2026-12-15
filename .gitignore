@@ -1,0 +1,7 @@
+.env
+venv/
+__pycache__/
+*.pyc
+# Home Credit data: Kaggle competition rules don't allow redistribution. See README to download.
+data/raw/
+data/model_table.parquet

@@ -1,0 +1,140 @@
+{
+ "iv": {
+  "bureau_score": 0.5994,
+  "employment_years": 0.1104,
+  "bureau_debt_ratio": 0.1012,
+  "loan_to_value": 0.0617,
+  "income_type": 0.0547,
+  "phone_years": 0.0373,
+  "id_years": 0.0359,
+  "recent_enquiries": 0.0192,
+  "bureau_active": 0.0182,
+  "bureau_overdue_amt": 0.0138,
+  "bureau_max_dpd": 0.0138,
+  "owns_car": 0.0064,
+  "bureau_loans": 0.0053,
+  "emi_to_income": 0.0048,
+  "owns_property": 0.0004,
+  "credit_to_income": 0.0
+ },
+ "selected": [
+  "bureau_score",
+  "employment_years",
+  "bureau_debt_ratio",
+  "loan_to_value",
+  "income_type",
+  "phone_years",
+  "id_years"
+ ],
+ "models": {
+  "scorecard": {
+   "train": {
+    "auc": 0.7283,
+    "gini": 0.4566,
+    "ks": 0.3421
+   },
+   "valid": {
+    "auc": 0.7264,
+    "gini": 0.4527,
+    "ks": 0.3463
+   },
+   "test": {
+    "auc": 0.7367,
+    "gini": 0.4735,
+    "ks": 0.3497
+   },
+   "test_thin_file": {
+    "auc": 0.7006,
+    "gini": 0.4012,
+    "ks": 0.2982
+   },
+   "test_thick_file": {
+    "auc": 0.7427,
+    "gini": 0.4854,
+    "ks": 0.3598
+   }
+  },
+  "lightgbm": {
+   "train": {
+    "auc": 0.7798,
+    "gini": 0.5596,
+    "ks": 0.4135
+   },
+   "valid": {
+    "auc": 0.7423,
+    "gini": 0.4845,
+    "ks": 0.3582
+   },
+   "test": {
+    "auc": 0.7488,
+    "gini": 0.4976,
+    "ks": 0.3711
+   },
+   "test_thin_file": {
+    "auc": 0.7156,
+    "gini": 0.4312,
+    "ks": 0.3176
+   },
+   "test_thick_file": {
+    "auc": 0.7532,
+    "gini": 0.5063,
+    "ks": 0.3818
+   }
+  }
+ },
+ "cutoff": {
+  "score": 552,
+  "test_approval_rate": 0.7027,
+  "bad_rate_all": 0.0807,
+  "bad_rate_approved": 0.0442,
+  "bad_rate_declined": 0.1672
+ },
+ "fairness": {
+  "gender": {
+   "F": {
+    "applicants": 40345.0,
+    "approval_rate": 0.7321,
+    "actual_default_rate": 0.0696
+   },
+   "M": {
+    "applicants": 21158.0,
+    "approval_rate": 0.6465,
+    "actual_default_rate": 0.102
+   }
+  },
+  "age_band": {
+   "<30": {
+    "applicants": 8975.0,
+    "approval_rate": 0.4135,
+    "actual_default_rate": 0.1151
+   },
+   "30-45": {
+    "applicants": 24664.0,
+    "approval_rate": 0.6812,
+    "actual_default_rate": 0.0896
+   },
+   "45-60": {
+    "applicants": 20778.0,
+    "approval_rate": 0.7948,
+    "actual_default_rate": 0.0665
+   },
+   "60+": {
+    "applicants": 7086.0,
+    "approval_rate": 0.8736,
+    "actual_default_rate": 0.0481
+   }
+  },
+  "thin_file": {
+   "False": {
+    "applicants": 52568.0,
+    "approval_rate": 0.7201,
+    "actual_default_rate": 0.0776
+   },
+   "True": {
+    "applicants": 8935.0,
+    "approval_rate": 0.6001,
+    "actual_default_rate": 0.0989
+   }
+  }
+ }
+}
