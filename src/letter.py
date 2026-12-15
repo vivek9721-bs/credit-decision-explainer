@@ -27,6 +27,7 @@ from pydantic import BaseModel
 ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "data" / "llm_cache"
 CACHE.mkdir(parents=True, exist_ok=True)
+load_dotenv(ROOT / ".env")
 load_dotenv(ROOT.parent / ".env")
 
 PROHIBITED = ["gender", "male", "female", "religion", "caste", "marital", "married", "single", "pregnan",

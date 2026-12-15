@@ -81,6 +81,9 @@ The data only contains loans that were granted, a bias every lender's data has. 
 
 **Age is not an input, yet approval rates differ sharply by age.** Features such as employment tenure, phone-number tenure and identity-document age correlate with age and act as **proxies**. Part of the gap reflects genuinely different default rates, but it shows that removing a sensitive column does not remove its influence — outcomes must be audited. Women are approved more often than men (73% vs 65%), matching their lower default rate (7.0% vs 10.2%).
 
+
+> **Working on this repo with an AI assistant?** Point it at [`AGENTS.md`](AGENTS.md) first: layout, run steps and the rules that keep the results honest. Keys go in `.env` (copy `.env.example`).
+
 ## Run it
 
 ```bash
